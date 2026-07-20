@@ -1,0 +1,16 @@
+{
+  "name": "vector-scoring-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cosine-similarity benchmark CLI for small JSON vector sets.",
+  "author": "Claire B.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
