@@ -67,6 +67,16 @@ test('parseVectorSet rejects duplicate ids and dimension mismatch', () => {
   );
 });
 
+test('parseVectorSet rejects a record that repeats the query id', () => {
+  assert.throws(
+    () => parseVectorSet({
+      query: { id: 'dns:api', vector: [1, 0] },
+      records: [{ id: 'dns:api', vector: [1, 0] }],
+    }),
+    /repeats the query id/,
+  );
+});
+
 test('parseVectorSet rejects non-finite values', () => {
   assert.throws(
     () => parseVectorSet({
